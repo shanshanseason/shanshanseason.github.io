@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research in child–computer interaction, conversational AI, and participatory design.">
+  <title>Shanshan Chen — Research &amp; Design</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f8fc;
+      --white: #fff;
+      --ink: #192030;
+      --muted: #4b5366;
+      --accent: #633c83;
+      --accent-dark: #4f2b70;
+      --line: #d9d8e4;
+      --tint: #ece4f8;
+      --serif: Iowan Old Style, Palatino Linotype, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.25rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
+    a { color: var(--accent-dark); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: .18rem solid var(--accent); outline-offset: .25rem; }
+    .wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      top: .5rem;
+      left: .5rem;
+      z-index: 1;
+      transform: translateY(-160%);
+      background: var(--white);
+      padding: .5rem 1rem;
+    }
+    .skip:focus { transform: translateY(0); }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .nav-shell {
+      min-height: 4.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 2rem;
+    }
+    .brand { color: var(--ink); font-weight: 700; text-decoration: none; }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem clamp(.75rem, 2.8vw, 1.9rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    nav a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(19rem, .9fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 6rem);
+      padding-block: clamp(3.75rem, 8vw, 7rem);
+    }
+    .role {
+      color: var(--accent-dark);
+      font-size: .92rem;
+      font-weight: 650;
+      margin: 0 0 .75rem;
+    }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 500; }
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 1;
+      letter-spacing: -.052em;
+      text-wrap: balance;
+    }
+    .intro {
+      max-width: 36rem;
+      margin: 1.4rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.13rem);
+    }
+    .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: 1.8rem; }
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .55rem 1rem;
+      border-radius: .4rem;
+      background: var(--accent-dark);
+      color: var(--white);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .primary:hover { background: var(--ink); text-decoration: underline; }
+    .illustration {
+      margin: 0;
+      padding: clamp(1.1rem, 3.5vw, 2rem);
+      border: 1px solid #dcd0ed;
+      border-radius: 1.6rem;
+      background: var(--tint);
+    }
+    .illustration figcaption { color: var(--accent-dark); font-weight: 650; font-size: .9rem; }
+    .dialogue { display: grid; gap: .85rem; padding: 1.2rem 0 0; margin: 0; list-style: none; }
+    .bubble {
+      max-width: 91%;
+      justify-self: start;
+      padding: .65rem .9rem;
+      border: 1px solid #dbcdeb;
+      border-radius: .85rem .85rem .85rem .25rem;
+      background: var(--white);
+      font-size: .97rem;
+      line-height: 1.5;
+    }
+    .bubble.reply {
+      justify-self: end;
+      border-color: #543775;
+      border-radius: .85rem .85rem .25rem .85rem;
+      background: #543775;
+      color: var(--white);
+    }
+    .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+    .section h2 { font-size: clamp(2.15rem, 4.7vw, 3.25rem); line-height: 1.05; letter-spacing: -.035em; }
+    .section-intro { color: var(--muted); max-width: 43rem; margin: .7rem 0 1.6rem; }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 6vw, 4rem);
+      margin-top: 1.45rem;
+      padding: clamp(1.25rem, 3.4vw, 2.25rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--white);
+    }
+    .project h3 { font-size: clamp(1.7rem, 3.75vw, 2.6rem); line-height: 1.1; letter-spacing: -.03em; }
+    .project p { color: var(--muted); margin: .75rem 0 0; }
+    .process { margin: 0; }
+    .process div + div { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+    .process dt { font-weight: 700; }
+    .process dd { margin: .1rem 0 0; color: var(--muted); }
+    .publication-group { margin-top: 1.65rem; }
+    .publication-group + .publication-group { margin-top: 2.3rem; }
+    .publication-group > h3 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin-bottom: .65rem; }
+    .papers { margin: 0; padding: 0; list-style: none; }
+    .papers li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .5rem 1.5rem;
+      align-items: start;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .papers .paper-venue {
+      margin: 0;
+      color: var(--accent-dark);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .papers h4 { margin: .25rem 0 0; font-size: 1.09rem; line-height: 1.38; }
+    .papers p { margin: .2rem 0 0; color: var(--muted); }
+    .paper-links { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .paper-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: .35rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--white);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .paper-links a:hover { background: var(--tint); text-decoration: underline; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+    @media (max-width: 50rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+      .illustration { width: min(100%, 31rem); }
+    }
+    @media (max-width: 37rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav-shell { flex-wrap: wrap; padding-block: .85rem; }
+      .project { grid-template-columns: minmax(0, 1fr); }
+      .papers li { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#about">Shanshan Chen</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="about" class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="role">PhD candidate · Industrial Design · Eindhoven University of Technology</p>
+        <h1 id="intro-title">Designing AI interactions for children</h1>
+        <p class="intro">I work across computer science and industrial design. My doctoral research uses co-design, prototyping, and evaluation to understand how conversational systems can support children in reporting their everyday experiences.</p>
+        <div class="hero-links">
+          <a class="primary" href="#projects">Explore my design work</a>
+          <a href="#publications">View publications</a>
+        </div>
+      </div>
+
+      <!-- This dialogue is fictional. Replace it only with material you may share publicly. -->
+      <figure class="illustration">
+        <figcaption>Fictional sleep-diary example</figcaption>
+        <ol class="dialogue">
+          <li class="bubble"><strong>Diary</strong><br>What do you remember about getting ready for bed?</li>
+          <li class="bubble reply"><strong>Child</strong><br>I read a book and turned off the light.</li>
+          <li class="bubble"><strong>Diary</strong><br>What happened after you turned off the light?</li>
+        </ol>
+      </figure>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected design work</h2>
+      <article class="project" aria-labelledby="diary-title">
+        <div>
+          <h3 id="diary-title">Conversational diaries for children</h3>
+          <p>My doctoral work explores how interaction design can support children in describing their sleep experiences and taking part in diary reporting over time.</p>
+          <!-- Add an annotated screenshot or a link to a longer case study here. -->
+        </div>
+        <dl class="process">
+          <div>
+            <dt>Co-design</dt>
+            <dd>Work with children to explore how they might interact with a diary.</dd>
+          </div>
+          <div>
+            <dt>Prototype and iterate</dt>
+            <dd>Develop conversational interactions and refine how the system prompts and responds.</dd>
+          </div>
+          <div>
+            <dt>Evaluate</dt>
+            <dd>Study how specific design choices relate to outcomes such as response detail or diary completion.</dd>
+          </div>
+        </dl>
+        <!-- Replace the general steps with a real design decision, your contribution, and a measured result. -->
+      </article>
+    </section>
+
+    <section id="publications" class="section" aria-labelledby="publications-title">
+      <h2 id="publications-title">Selected publications</h2>
+      <!-- To add a paper, duplicate a list item, edit its details, and give its title a unique id. -->
+      <div class="publication-group">
+        <h3>Conference papers</h3>
+        <ul class="papers">
+          <li>
+            <div>
+              <p class="paper-venue">ACM CHI · 2026</p>
+              <h4 id="rhyming-2026">Enhancing Children’s Self-Reporting in Chatbot Diaries through Rhyming Style</h4>
+              <p><strong>Shanshan Chen</strong>, Jun Hu, Gubing Wang, Jing Li, Tzu-Hui Wu, Panos Markopoulos</p>
+            </div>
+            <div class="paper-links">
+              <a href="https://pure.tue.nl/ws/portalfiles/portal/386542316/3772318.3791083.pdf" aria-describedby="rhyming-2026">PDF</a>
+              <a href="https://doi.org/10.1145/3772318.3791083" aria-describedby="rhyming-2026">DOI</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="paper-venue">ACM CHI · 2026</p>
+              <h4 id="feedback-2026">Enhancing Response Quality by Children in Voice-based Sleep Diaries via AI-based Continuous Feedback</h4>
+              <p><strong>Shanshan Chen</strong>, Jun Hu, Gubing Wang, Panos Markopoulos</p>
+            </div>
+            <div class="paper-links">
+              <a href="https://pure.tue.nl/ws/portalfiles/portal/386538816/3772318.3790684.pdf" aria-describedby="feedback-2026">PDF</a>
+              <a href="https://doi.org/10.1145/3772318.3790684" aria-describedby="feedback-2026">DOI</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="paper-venue">ACM CHI · 2025</p>
+              <h4 id="multimodal-2025">“Did you sleep well?”: A Multimodal Sleep Diary for Sustained Self-Reporting by Children</h4>
+              <p><strong>Shanshan Chen</strong>, Jun Hu, Hannah Christina van Iterson, Ning Fang, Panos Markopoulos</p>
+            </div>
+            <div class="paper-links">
+              <a href="https://pure.tue.nl/ws/portalfiles/portal/357785578/3706598.3713425.pdf" aria-describedby="multimodal-2025">PDF</a>
+              <a href="https://doi.org/10.1145/3706598.3713425" aria-describedby="multimodal-2025">DOI</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="publication-group">
+        <h3>Journal articles</h3>
+        <ul class="papers">
+          <li>
+            <div>
+              <p class="paper-venue">International Journal of Human-Computer Studies · Online 2026 · January 2027 issue</p>
+              <h4 id="conversational-style">The effect of conversational style on children’s self-reporting: Evidence from a field study with an LLM-powered voice diary</h4>
+              <p><strong>Shanshan Chen</strong>, Jun Hu, Panos Markopoulos</p>
+            </div>
+            <div class="paper-links">
+              <a href="https://pure.tue.nl/ws/portalfiles/portal/416449386/1-s2.0-S1071581926001813-main.pdf" aria-describedby="conversational-style">PDF</a>
+              <a href="https://doi.org/10.1016/j.ijhcs.2026.103906" aria-describedby="conversational-style">DOI</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="paper-venue">International Journal of Human–Computer Interaction · 2022</p>
+              <h4 id="virtual-classroom">Exploring the Relationships between Distractibility and Website Layout of Virtual Classroom Design with Visual Saliency</h4>
+              <p><strong>Shanshan Chen</strong>, Xiaoli Wu, Yajun Li</p>
+            </div>
+            <div class="paper-links">
+              <a href="https://doi.org/10.1080/10447318.2021.1994212" aria-describedby="virtual-classroom">DOI</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="contact-links">
+        <a href="mailto:s.chen1@tue.nl">s.chen1@tue.nl</a>
+        <a href="https://research.tue.nl/en/persons/shanshan-chen/">TU/e research profile</a>
+        <a href="https://orcid.org/0000-0002-6475-179X">ORCID</a>
+        <!-- After uploading cv.pdf next to index.html, add <a href="cv.pdf">Download CV</a>. -->
+      </p>
+    </section>
+  </main>
+</body>
+</html>
